@@ -1,28 +1,26 @@
 package application;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Main {
-  static final int BIRTH_YEAR = 1996; //constante usada con alcance para todo el método main
+
+  public static final int CURRENT_YEAR = 2026;
   public static void main(String[] args) {
-    System.out.println("Hello, World!");
-    int number1;
-    String chain;
-    Boolean masculino;
+    final String GREETING_MESSAGE = "Saludos estudiantes de Java";
+    String [] namesStudents = {"Juan", "Maria", "Pedro", "Antonio", "Luis"};
+    String [] birthYears = {"1990", "1995", "1991", "1994", "1998"};
+    List<int[]> agesStudents = new ArrayList<>();
 
-    number1 = 18;
-    chain = "Mariano";
-    masculino = true;
+    showMessage(GREETING_MESSAGE);
 
-    System.out.println("tengo " + number1 + " años de edad");
-    System.out.println("Mi nombre es " + chain);
-    System.out.println("Soy hombre? " + masculino);
+  }
 
-    int currentYear = 2026;
-    int birthYear = 1996;
-    int calculateAge = currentYear - BIRTH_YEAR;
-    System.out.println("Calculated age: " + calculateAge);
+  static void showMessage (String message) {
+    System.out.println(message);
+  }
 
-    for (int i = 1; i <= 10; i++) {
-      System.out.print(i + " ");
-    }
+  static int calculateAge(int birthYear) {
+    return CURRENT_YEAR - birthYear;
   }
 }
