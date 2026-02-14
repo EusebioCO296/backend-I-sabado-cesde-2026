@@ -5,15 +5,14 @@ import java.util.List;
 
 public class Main {
 
-  public static final int CURRENT_YEAR = 2026;
+  static final int CURRENT_YEAR = 2026;
+  static List<Integer> agesStudentsList = new ArrayList<>();
   public static void main(String[] args) {
     final String GREETING_MESSAGE = "Saludos estudiantes de Java";
     String [] namesStudents = {"Juan", "Maria", "Pedro", "Antonio", "Luis"};
-    String [] birthYears = {"1990", "1995", "1991", "1994", "1998"};
-    List<int[]> agesStudents = new ArrayList<>();
-
+    int [] birthYears = {1990, 1995, 1991, 1994, 1998};
     showMessage(GREETING_MESSAGE);
-
+    listStudents(namesStudents, fillAgesList(birthYears));
   }
 
   static void showMessage (String message) {
@@ -23,4 +22,20 @@ public class Main {
   static int calculateAge(int birthYear) {
     return CURRENT_YEAR - birthYear;
   }
+
+  static List<Integer> fillAgesList(int[] birthYears) {
+    for (int birthYear : birthYears) {
+      int age = calculateAge(birthYear);
+      agesStudentsList.add(age);
+    }
+    return agesStudentsList;
+  }
+
+  static void listStudents(String[] namesStudents, List<Integer> agesStudents) {
+    System.out.println("Lista de estudiantes:");
+    for(int i = 0; i < namesStudents.length; i++) {
+      System.out.println(namesStudents[i] + " - Edad: " + agesStudents.get(i));
+    }
+  }
+
 }
